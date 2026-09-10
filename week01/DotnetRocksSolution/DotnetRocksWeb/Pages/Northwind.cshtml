@@ -1,0 +1,90 @@
+@page
+@model NorthwindModel
+@{
+    ViewData["Title"] = "Northwind";
+}
+
+<h1 class="mb-3">Northwind Database</h1>
+<p class="text-muted">
+    Live data from SQL Server via <code>EfDemo.NW.NorthwindContext</code>
+    (scaffolded EF Core model in <strong>DotnetRocksLibrary</strong>).
+</p>
+
+@if (Model.DbError is not null)
+{
+    <div class="alert alert-warning">
+        <h5 class="alert-heading">Database unavailable</h5>
+        <p class="mb-1">Could not connect to Northwind on <code>localhost,1444</code>. Is the SQL Server container running?</p>
+        <hr />
+        <small class="text-muted">@Model.DbError</small>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Categories</span>
+                    <span class="badge bg-primary">@Model.Categories.Count</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th class="text-end">Products</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var c in Model.Categories)
+                            {
+                                <tr>
+                                    <td>@c.Id</td>
+                                    <td><strong>@c.Name</strong></td>
+                                    <td class="text-muted small">@c.Description</td>
+                                    <td class="text-end"><span class="badge bg-secondary">@c.ProductCount</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Products</span>
+                    <span class="badge bg-primary">@Model.Products.Count</span>
+                </div>
+                <div class="table-responsive" style="max-height: 70vh; overflow-y: auto;">
+                    <table class="table table-striped table-hover align-middle mb-0">
+                        <thead class="table-dark sticky-top">
+                            <tr>
+                                <th>ID</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th class="text-end">Unit Price</th>
+                                <th class="text-end">In Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var p in Model.Products)
+                            {
+                                <tr class="@(p.Discontinued ? "text-decoration-line-through text-muted" : "")">
+                                    <td>@p.Id</td>
+                                    <td>@p.Name</td>
+                                    <td><span class="badge bg-info text-dark">@p.CategoryName</span></td>
+                                    <td class="text-end">@(p.UnitPrice?.ToString("C") ?? "-")</td>
+                                    <td class="text-end">@(p.UnitsInStock?.ToString() ?? "-")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+}

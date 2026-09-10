@@ -1,0 +1,115 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="p-5 mb-4 bg-dark text-white rounded-3">
+    <div class="container-fluid py-4">
+        <h1 class="display-5 fw-bold"><span class="text-info">.NET</span> Rocks Solution</h1>
+        <p class="col-md-8 fs-5">
+            COMP 4976 Week 01 &mdash; a .NET 10 solution with a class library, a console app
+            exploring Entity Framework Core, and this Razor Pages web app.
+        </p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">📦 DotnetRocksLibrary</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Class Library</h6>
+                <p class="card-text">
+                    Core types shared across the solution: <code>Person</code>,
+                    <code>Student</code> (partial class), <code>IActivities</code>,
+                    <code>TemperatureConverter</code>, and the scaffolded Northwind
+                    EF Core model (26 entity classes + <code>NorthwindContext</code>).
+                </p>
+            </div>
+            <div class="card-footer bg-transparent">
+                <a asp-page="/Students" class="btn btn-sm btn-outline-primary">Students demo</a>
+                <a asp-page="/Temperature" class="btn btn-sm btn-outline-primary">Converter</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">⌨️ DotnetRocks</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Console App</h6>
+                <p class="card-text">
+                    EF Core playground against the Northwind SQL Server database:
+                    LINQ method &amp; query syntax, <code>Include</code> joins,
+                    <code>GroupBy</code> aggregates, and CRUD on <code>Categories</code>
+                    with generated SQL printed via <code>ToQueryString()</code>.
+                </p>
+            </div>
+            <div class="card-footer bg-transparent">
+                <code class="small">dotnet run --project DotnetRocks</code>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">🌐 DotnetRocksWeb</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Razor Pages</h6>
+                <p class="card-text">
+                    This site. References the class library and reuses its types:
+                    live Northwind data browser, student objects rendered from
+                    <code>Bcit.Student</code>, and an interactive temperature converter.
+                </p>
+            </div>
+            <div class="card-footer bg-transparent">
+                <a asp-page="/Northwind" class="btn btn-sm btn-outline-primary">Browse Northwind</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Library types at a glance</h4>
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Type</th>
+                <th>Namespace</th>
+                <th>Kind</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>Person</code></td>
+                <td><code>Bcit</code></td>
+                <td>class</td>
+                <td>Base class with <code>FirstName</code>, <code>LastName</code></td>
+            </tr>
+            <tr>
+                <td><code>Student</code></td>
+                <td><code>Bcit</code></td>
+                <td>partial class</td>
+                <td>Inherits <code>Person</code>, implements <code>IActivities</code>; split across two files; overrides <code>ToString()</code></td>
+            </tr>
+            <tr>
+                <td><code>IActivities</code></td>
+                <td><code>Bcit</code></td>
+                <td>interface</td>
+                <td>Single member <code>Participate()</code></td>
+            </tr>
+            <tr>
+                <td><code>TemperatureConverter</code></td>
+                <td><code>DotnetRocksLibrary</code></td>
+                <td>static methods</td>
+                <td><code>CelsiusToFahrenheit</code> / <code>FahrenheitToCelsius</code></td>
+            </tr>
+            <tr>
+                <td><code>NorthwindContext</code> + 26 entities</td>
+                <td><code>EfDemo.NW</code></td>
+                <td>EF Core DbContext</td>
+                <td>Scaffolded from Northwind (SQL Server, port 1444)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

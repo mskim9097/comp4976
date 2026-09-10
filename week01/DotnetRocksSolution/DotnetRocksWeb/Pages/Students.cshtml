@@ -1,0 +1,49 @@
+@page
+@model StudentsModel
+@{
+    ViewData["Title"] = "Students";
+}
+
+<h1 class="mb-3">Students</h1>
+<p class="text-muted">
+    Instances of <code>Bcit.Student</code> from <strong>DotnetRocksLibrary</strong> —
+    a partial class inheriting <code>Person</code> and implementing <code>IActivities</code>.
+</p>
+
+<div class="table-responsive mb-4">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>School</th>
+                <th>Start Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.Students)
+            {
+                <tr>
+                    <td>@s.ID</td>
+                    <td>@s.FirstName</td>
+                    <td>@s.LastName</td>
+                    <td><span class="badge bg-info text-dark">@s.School</span></td>
+                    <td>@s.StartDate.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h4>Interface in action — <code>IActivities.Participate()</code></h4>
+<ul class="list-group mb-4">
+    @foreach (var s in Model.Students)
+    {
+        <li class="list-group-item">@s.Participate()</li>
+    }
+</ul>
+
+<h4><code>ToString()</code> override</h4>
+<pre class="bg-dark text-light p-3 rounded"><code>@foreach (var s in Model.Students)
+{@(s + "\n")}</code></pre>
