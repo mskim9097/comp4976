@@ -1,0 +1,17 @@
+@page
+@using System.Diagnostics
+@model ProcessDetailBindModel
+@{
+    ViewData["Title"] = "Process Detail";
+}
+<h1>@ViewData["Title"]</h1>
+
+<p>Process Name: @Model.MyProcess.ProcessName</p>
+<p>Process ID: @Model.MyProcess.Id</p>
+<p>Start Time: @Model.MyProcess.StartTime</p>
+<p>Total Processor Time: @Model.MyProcess.TotalProcessorTime</p>
+<p>Threads: @Model.MyProcess.Threads.Count</p>
+<p>Modules: @Model.MyProcess.Modules.Count</p>
+<p>Handle Count: @Model.MyProcess.HandleCount</p>
+<p>Working Set: @Model.MyProcess.WorkingSet64</p>
+<p>Virtual Memory Size: @Model.MyProcess.VirtualMemorySize64</p>

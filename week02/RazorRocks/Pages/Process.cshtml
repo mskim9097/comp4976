@@ -1,0 +1,15 @@
+@page
+@using System.Diagnostics
+@model ProcessModel
+@{
+    ViewData["Title"] = "Process";
+    Process[] procs = ViewData["Procs"] as Process[];
+}
+<h1>@ViewData["Title"]</h1>
+
+<p>Use this page to detail your site's process information.</p>
+
+@foreach (var proc in procs)
+{
+    <p><a class="nav-link text-dark" asp-area="" asp-page="/ProcessDetailBind" asp-route-id="@proc.Id">@proc.ProcessName</a></p>
+}

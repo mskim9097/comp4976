@@ -1,0 +1,18 @@
+@page
+@using System.Diagnostics
+@model ProcessDetailModel
+@{
+    ViewData["Title"] = "Process Detail";
+    Process proc = ViewData["Proc"] as Process;
+}
+<h1>@ViewData["Title"]</h1>
+
+<p>Process Name: @proc.ProcessName</p>
+<p>Process ID: @proc.Id</p>
+<p>Start Time: @proc.StartTime</p>
+<p>Total Processor Time: @proc.TotalProcessorTime</p>
+<p>Threads: @proc.Threads.Count</p>
+<p>Modules: @proc.Modules.Count</p>
+<p>Handle Count: @proc.HandleCount</p>
+<p>Working Set: @proc.WorkingSet64</p>
+<p>Virtual Memory Size: @proc.VirtualMemorySize64</p>

@@ -1,0 +1,15 @@
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/bin/Debug/net10.0/AwesomeAthlete
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/bin/Debug/net10.0/AwesomeAthlete.deps.json
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/bin/Debug/net10.0/AwesomeAthlete.runtimeconfig.json
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/bin/Debug/net10.0/AwesomeAthlete.dll
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/bin/Debug/net10.0/AwesomeAthlete.pdb
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/obj/Debug/net10.0/AwesomeAthlete.GeneratedMSBuildEditorConfig.editorconfig
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/obj/Debug/net10.0/AwesomeAthlete.AssemblyInfoInputs.cache
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/obj/Debug/net10.0/AwesomeAthlete.AssemblyInfo.cs
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/obj/Debug/net10.0/AwesomeAthlete.csproj.CoreCompileInputs.cache
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/obj/Debug/net10.0/AwesomeAthlete.sourcelink.json
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/obj/Debug/net10.0/AwesomeAthlete.dll
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/obj/Debug/net10.0/refint/AwesomeAthlete.dll
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/obj/Debug/net10.0/AwesomeAthlete.pdb
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/obj/Debug/net10.0/AwesomeAthlete.genruntimeconfig.cache
+/Users/mskim/workspace/comp4976/week02/AwesomeAthlete/obj/Debug/net10.0/ref/AwesomeAthlete.dll
