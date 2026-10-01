@@ -1,0 +1,14 @@
+{
+    "servers": {
+        "SQLite": {
+            "command": "uvx",
+            "args": [
+                "mcp-server-sqlite",
+                "--db-path",
+                "./chinook.db"
+            ],
+            "type": "stdio"
+        }
+    },
+    "inputs": []
+}

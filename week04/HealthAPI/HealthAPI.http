@@ -1,0 +1,56 @@
+@HealthAPI_HostAddress = http://localhost:5281
+
+GET {{HealthAPI_HostAddress}}/api/weatherforecast/
+Accept: application/json
+
+###
+
+# Get all patients
+GET {{HealthAPI_HostAddress}}/api/patients
+Accept: application/json
+
+###
+
+# Get patient by id
+GET {{HealthAPI_HostAddress}}/api/patients/4
+Accept: application/json
+
+###
+
+# Get patient's medications
+GET {{HealthAPI_HostAddress}}/api/patients/1/medication
+Accept: application/json
+
+###
+
+# Create patient
+POST {{HealthAPI_HostAddress}}/api/patients
+Content-Type: application/json
+
+{
+  "name": "John Smith",
+  "ailments": [
+    { "name": "Asthma" }
+  ],
+  "medications": [
+    { "name": "Ventolin", "doses": "2 puffs as needed" }
+  ]
+}
+
+###
+
+# Update patient
+PUT {{HealthAPI_HostAddress}}/api/patients/1
+Content-Type: application/json
+
+{
+  "patientId": 1,
+  "name": "John Smith Jr."
+}
+
+###
+
+# Delete patient
+DELETE {{HealthAPI_HostAddress}}/api/patients/1
+
+###
