@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "GrpcBasics.AppHost/GrpcBasics.AppHost.csproj"
+  }
+}

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="BlazorGrpcClient/BlazorGrpcClient.csproj" />
+  <Project Path="GrpcBasics.AppHost/GrpcBasics.AppHost.csproj" />
+  <Project Path="GrpcBasics.ServiceDefaults/GrpcBasics.ServiceDefaults.csproj" />
+  <Project Path="GrpcStudentsClient/GrpcStudentsClient.csproj" />
+  <Project Path="GrpcStudentsServer/GrpcStudentsServer.csproj" />
+</Solution>

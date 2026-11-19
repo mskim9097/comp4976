@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "3LAW+0AsBrY=",
+  "dgSpecHash": "S3n0IdHG1vI=",
   "success": true,
   "projectFilePath": "/Users/mskim/workspace/comp4976/week01/EfDemo/EfDemo.csproj",
   "expectedPackageFiles": [
@@ -64,7 +64,35 @@
     "/Users/mskim/.nuget/packages/system.identitymodel.tokens.jwt/7.7.1/system.identitymodel.tokens.jwt.7.7.1.nupkg.sha512",
     "/Users/mskim/.nuget/packages/system.memory.data/8.0.1/system.memory.data.8.0.1.nupkg.sha512",
     "/Users/mskim/.nuget/packages/system.security.cryptography.pkcs/9.0.11/system.security.cryptography.pkcs.9.0.11.nupkg.sha512",
-    "/Users/mskim/.nuget/packages/system.security.cryptography.protecteddata/9.0.11/system.security.cryptography.protecteddata.9.0.11.nupkg.sha512"
+    "/Users/mskim/.nuget/packages/system.security.cryptography.protecteddata/9.0.11/system.security.cryptography.protecteddata.9.0.11.nupkg.sha512",
+    "/Users/mskim/.nuget/packages/microsoft.netcore.app.ref/10.0.15/microsoft.netcore.app.ref.10.0.15.nupkg.sha512",
+    "/Users/mskim/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.15/microsoft.aspnetcore.app.ref.10.0.15.nupkg.sha512",
+    "/Users/mskim/.nuget/packages/microsoft.netcore.app.host.osx-arm64/10.0.15/microsoft.netcore.app.host.osx-arm64.10.0.15.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'System.Security.Cryptography.Pkcs' 9.0.11 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7",
+      "projectPath": "/Users/mskim/workspace/comp4976/week01/EfDemo/EfDemo.csproj",
+      "warningLevel": 1,
+      "filePath": "/Users/mskim/workspace/comp4976/week01/EfDemo/EfDemo.csproj",
+      "libraryId": "System.Security.Cryptography.Pkcs",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'System.Security.Cryptography.Pkcs' 9.0.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx",
+      "projectPath": "/Users/mskim/workspace/comp4976/week01/EfDemo/EfDemo.csproj",
+      "warningLevel": 1,
+      "filePath": "/Users/mskim/workspace/comp4976/week01/EfDemo/EfDemo.csproj",
+      "libraryId": "System.Security.Cryptography.Pkcs",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

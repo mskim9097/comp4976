@@ -1,0 +1,17 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.4">
+
+  <ItemGroup>
+    <ProjectReference Include="..\GrpcStudentsServer\GrpcStudentsServer.csproj" />
+    <ProjectReference Include="..\BlazorGrpcClient\BlazorGrpcClient.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AspireUseCliBundle>true</AspireUseCliBundle>
+    <UserSecretsId>c15589d1-d04d-4a1f-ad82-3e08d31b9190</UserSecretsId>
+  </PropertyGroup>
+
+</Project>

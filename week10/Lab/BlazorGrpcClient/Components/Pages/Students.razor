@@ -1,0 +1,158 @@
+@page "/students"
+@rendermode InteractiveServer
+@using GrpcStudentsServer
+@inject StudentRemote.StudentRemoteClient _grpcClient
+
+<PageTitle>Students</PageTitle>
+
+<h1>Students</h1>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert @(isOk ? "alert-success" : "alert-danger")" role="alert">@message</div>
+}
+
+<h3>@(isEditing ? "Edit Student" : "Add Student")</h3>
+
+<EditForm Model="form" OnValidSubmit="SaveAsync" FormName="studentForm">
+    <div class="row g-2 mb-3">
+        <div class="col-md-1">
+            <label class="form-label">ID</label>
+            <InputNumber class="form-control" @bind-Value="form.StudentId" disabled="@isEditing" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">First name</label>
+            <InputText class="form-control" @bind-Value="form.FirstName" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Last name</label>
+            <InputText class="form-control" @bind-Value="form.LastName" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">School</label>
+            <InputText class="form-control" @bind-Value="form.School" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Gender</label>
+            <InputSelect class="form-select" @bind-Value="form.Gender">
+                <option value="">-</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </InputSelect>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Date of birth</label>
+            <InputText type="date" class="form-control" @bind-Value="form.DateOfBirth" />
+        </div>
+        <div class="col-md-1 d-flex align-items-end gap-1">
+            <button type="submit" class="btn btn-primary">@(isEditing ? "Update" : "Add")</button>
+            @if (isEditing)
+            {
+                <button type="button" class="btn btn-secondary" @onclick="ResetForm">Cancel</button>
+            }
+        </div>
+    </div>
+</EditForm>
+
+@if (students == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>First name</th>
+                <th>Last name</th>
+                <th>School</th>
+                <th>Gender</th>
+                <th>Date of birth</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in students)
+            {
+                <tr>
+                    <td>@s.StudentId</td>
+                    <td>@s.FirstName</td>
+                    <td>@s.LastName</td>
+                    <td>@s.School</td>
+                    <td>@s.Gender</td>
+                    <td>@s.DateOfBirth</td>
+                    <td class="text-nowrap">
+                        <button class="btn btn-sm btn-outline-primary" @onclick="() => Edit(s.StudentId)">Edit</button>
+                        <button class="btn btn-sm btn-outline-danger" @onclick="() => DeleteAsync(s.StudentId)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<StudentModel>? students;
+    private StudentModel form = new();
+    private bool isEditing;
+    private string? message;
+    private bool isOk;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        try
+        {
+            var list = await _grpcClient.RetrieveAllStudentsAsync(new Empty());
+            students = list.Items.ToList();
+        }
+        catch (Grpc.Core.RpcException ex)
+        {
+            students = new();
+            Report(false, $"gRPC error: {ex.Status.Detail}");
+        }
+    }
+
+    private async Task Edit(int id)
+    {
+        var s = await _grpcClient.GetStudentInfoAsync(new StudentLookupModel { StudentId = id });
+        form = s;
+        isEditing = true;
+        message = null;
+    }
+
+    private async Task SaveAsync()
+    {
+        var reply = isEditing
+            ? await _grpcClient.UpdateStudentAsync(form)
+            : await _grpcClient.InsertStudentAsync(form);
+
+        Report(reply.IsOk, reply.Result);
+        if (reply.IsOk)
+        {
+            ResetForm();
+            await LoadAsync();
+        }
+    }
+
+    private async Task DeleteAsync(int id)
+    {
+        var reply = await _grpcClient.DeleteStudentAsync(new StudentLookupModel { StudentId = id });
+        Report(reply.IsOk, reply.Result);
+        await LoadAsync();
+    }
+
+    private void ResetForm()
+    {
+        form = new StudentModel();
+        isEditing = false;
+    }
+
+    private void Report(bool ok, string text)
+    {
+        isOk = ok;
+        message = text;
+    }
+}
