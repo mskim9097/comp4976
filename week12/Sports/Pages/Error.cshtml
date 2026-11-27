@@ -1,0 +1,19 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = L["ErrorTitle"];
+}
+
+<h1 class="text-danger">@L["ErrorHeading"]</h1>
+<h2 class="text-danger">@L["ErrorMessage"]</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>@L["RequestId"]</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>@L["DevMode"]</h3>
+<p>@HL["DevText1"]</p>
+<p>@HL["DevText2"]</p>

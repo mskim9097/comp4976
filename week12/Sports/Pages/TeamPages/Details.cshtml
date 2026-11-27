@@ -1,0 +1,31 @@
+@page
+@model Sports.Pages.TeamPages.DetailsModel
+
+@{
+    ViewData["Title"] = L["Details"];
+}
+
+<h1>@L["Details"]</h1>
+
+<div>
+    <h4>@L["Team"]</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Team.TeamName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Team.TeamName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Team.City)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Team.City)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Team.TeamName">@L["Edit"]</a> |
+    <a asp-page="./Index">@L["BackToList"]</a>
+</div>

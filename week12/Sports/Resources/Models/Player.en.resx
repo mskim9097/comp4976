@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Player ID" xml:space="preserve">
+    <value>Player ID</value>
+  </data>
+  <data name="First Name" xml:space="preserve">
+    <value>First Name</value>
+  </data>
+  <data name="Last Name" xml:space="preserve">
+    <value>Last Name</value>
+  </data>
+  <data name="Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Team Name" xml:space="preserve">
+    <value>Team Name</value>
+  </data>
+  <data name="Team" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="Team name is required" xml:space="preserve">
+    <value>Team name is required</value>
+  </data>
+  <data name="First name is required" xml:space="preserve">
+    <value>First name is required</value>
+  </data>
+  <data name="First name cannot exceed 50 characters" xml:space="preserve">
+    <value>First name cannot exceed 50 characters</value>
+  </data>
+  <data name="Last name is required" xml:space="preserve">
+    <value>Last name is required</value>
+  </data>
+  <data name="Last name cannot exceed 50 characters" xml:space="preserve">
+    <value>Last name cannot exceed 50 characters</value>
+  </data>
+  <data name="Position is required" xml:space="preserve">
+    <value>Position is required</value>
+  </data>
+  <data name="Position cannot exceed 30 characters" xml:space="preserve">
+    <value>Position cannot exceed 30 characters</value>
+  </data>
+</root>

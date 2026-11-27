@@ -1,0 +1,18 @@
+@using Microsoft.AspNetCore.Builder
+@using Microsoft.AspNetCore.Localization
+@using Microsoft.Extensions.Options
+
+@inject IOptions<RequestLocalizationOptions> LocOptions
+
+@{
+    var current = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var cultureItems = LocOptions.Value.SupportedUICultures!
+        .Select(c => new SelectListItem(c.NativeName, c.Name, c.Name == current))
+        .ToList();
+    var returnUrl = "~" + Context.Request.Path.Value + Context.Request.QueryString.Value;
+}
+
+<form asp-page="/Index" asp-route-returnUrl="@returnUrl" method="post" class="form-horizontal" role="form">
+    <label for="culture">@L["Language"]</label>
+    <select id="culture" name="culture" onchange="this.form.submit();" asp-items="cultureItems"></select>
+</form>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FizzBuzzLibrary/FizzBuzzLibrary.csproj" />
+  <Project Path="FizzBuzzTests/FizzBuzzTests.csproj" />
+</Solution>
